@@ -1,0 +1,10 @@
+# pybind11 modules installed into the itaca_model_train.models.zebra_pose package
+if(ZEBRA_POSE_BUILD_RENDERER)
+  pybind11_add_module(zebra_pose_renderer_module renderer_bindings.cpp)
+  set_target_properties(zebra_pose_renderer_module PROPERTIES OUTPUT_NAME _renderer)
+  target_link_libraries(zebra_pose_renderer_module PRIVATE zebra_pose::renderer zebra_pose_warnings)
+  if(SKBUILD)
+    set_target_properties(zebra_pose_renderer_module PROPERTIES INSTALL_RPATH_USE_LINK_PATH ON)
+  endif()
+  install(TARGETS zebra_pose_renderer_module LIBRARY DESTINATION "${ZEBRA_POSE_PYTHON_INSTALL_DIR}/itaca_model_train/models/zebra_pose")
+endif()
