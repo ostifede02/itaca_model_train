@@ -1,0 +1,50 @@
+# conda env create -f environment.yml && conda activate itaca_model_train
+# pip install --no-deps --no-build-isolation -e .      (compiles the zebra_pose C++ extensions)
+#
+# Exact versions of the environment this repo is tested with; pyproject.toml pins the same Python packages.
+# PyTorch: the CPU build is picked on machines without CUDA. On a GPU server conda-forge picks a CUDA
+# build automatically; without a visible GPU at install time set CONDA_OVERRIDE_CUDA=12.9.
+name: itaca_model_train
+channels:
+  - conda-forge
+dependencies:
+  # --- Python runtime ---
+  - python=3.12.16
+  - numpy=2.5.5
+  - pytorch=2.9.1
+  - torchvision=0.24.1
+  - ultralytics=8.4.229        # YOLO26 (AGPL-3.0)
+  - libopencv=4.13.0           # C++ OpenCV (surface encoder, Progressive-X) ...
+  - py-opencv=4.13.0           # ... and the same build for Python (contrib: ppf_match_3d ICP)
+  - pydantic=2.14.4
+  - scipy=1.18.1
+  - pillow=13.0.0
+  - pyyaml=6.0.3
+  - tqdm=4.70.1
+  - trimesh=5.2.2
+  - pycocotools=2.0.11
+  - onnx=1.22.0
+  - onnxruntime=1.31.0
+  - onnxslim=0.1.99
+  # --- C++ build ---
+  - cxx-compiler=2.0.0
+  - cmake=4.5.1
+  - ninja=1.13.2
+  - make
+  - pkg-config
+  - eigen=3.4.0
+  - pcl=1.15.1
+  - assimp=6.0.6
+  - glog=0.7.1
+  - gflags=2.3.1
+  - pybind11=3.0.4
+  - libegl-devel=1.7.0
+  - libgl-devel=1.7.0
+  - libopengl-devel=1.7.0
+  - scikit-build-core=1.1.2
+  # --- dev ---
+  - pytest=9.2.0
+  - ruff=0.17.6
+  - pip
+  - pip:
+      - pyrealsense2==2.59.2.11152   # Intel RealSense D405 (inference examples)

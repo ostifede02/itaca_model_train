@@ -1,0 +1,18 @@
+itaca_model_train
+Copyright 2026 Federico Osti. Licensed under the Apache License, Version 2.0 (LICENSE).
+
+This product includes third-party software:
+
+- zebra_pose model (src/itaca_model_train/models/zebra_pose, cpp/): derived from ZebraPose,
+  https://github.com/suyz526/ZebraPose (Su, Saleh, Fetzer, Rambach, Navab, Busam, Stricker, Tombari,
+  "ZebraPose: Coarse to Fine Surface Encoding for 6DoF Object Pose Estimation", CVPR 2022).
+  Copyright (c) 2022 suyz526, MIT License (src/itaca_model_train/models/zebra_pose/LICENSE).
+  Parts of that code were adapted from Pix2Pose, SingleShotPose, GDR-Net and DeepLabv3.
+- Progressive-X (cpp/third_party/progressive-x, git submodule), Daniel Barath, and Graph-Cut RANSAC,
+  under their own licenses (see the submodule).
+- The colour augmentation of zebra_pose reimplements the imgaug (MIT) augmenters used by GDR-Net.
+
+Dependencies with licenses that affect distribution:
+
+- Ultralytics YOLO (yolo26 model), AGPL-3.0 or Ultralytics Enterprise License.
+- torchvision (fcos model), BSD-3-Clause; COCO-pretrained FCOS weights from torchvision.

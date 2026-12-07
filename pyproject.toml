@@ -1,0 +1,72 @@
+[build-system]
+requires = ["scikit-build-core==1.1.2", "pybind11==3.0.4"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "itaca_model_train"
+version = "0.1.0"
+description = "Training, evaluation and ONNX export of yolo26, fcos and zebra_pose on itaca_data_gen datasets"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "src/itaca_model_train/models/zebra_pose/LICENSE"]
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Federico Osti" }]
+# Installed from conda-forge (environment.yml) so that C++ and Python share one OpenCV and PyTorch;
+# conda registers them for pip, so `pip install --no-deps` finds them satisfied.
+dependencies = [
+  "numpy==2.5.5",
+  "torch==2.9.1",
+  "torchvision==0.24.1",
+  "ultralytics==8.4.229",
+  "opencv-python==4.13.0",
+  "pydantic==2.14.4",
+  "scipy==1.18.1",
+  "pillow==13.0.0",
+  "pyyaml==6.0.3",
+  "tqdm==4.70.1",
+  "trimesh==5.2.2",
+  "pycocotools==2.0.11",
+  "onnx==1.22.0",
+  "onnxruntime==1.31.0",
+  "onnxslim==0.1.99",
+]
+
+[project.optional-dependencies]
+realsense = ["pyrealsense2==2.59.2.11152"]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[project.scripts]
+itaca-train = "itaca_model_train.cli:main"
+
+[project.entry-points."itaca_model_train.models"]
+yolo26 = "itaca_model_train.models.yolo26:Yolo26"
+fcos = "itaca_model_train.models.fcos:Fcos"
+zebra_pose = "itaca_model_train.models.zebra_pose:SurfaceCodePose"
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+build-dir = "build/{wheel_tag}"
+wheel.packages = ["src/itaca_model_train"]
+cmake.version = ">=3.24"
+cmake.build-type = "Release"
+ninja.make-fallback = true
+sdist.exclude = ["/build"]
+
+[tool.scikit-build.cmake.define]
+ZEBRA_POSE_BUILD_TESTS = "OFF"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests", "examples"]
+extend-exclude = ["cpp/third_party", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["itaca_model_train"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["smoke: trains each model for a few iterations on a generated dataset (needs ITACA_TEST_DATASET)"]
